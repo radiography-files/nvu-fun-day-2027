@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NVU MID YEAR FUN DAY 2027 | يوم الفيوم — NVU Trips</title>
-<meta name="description" content="يوم كامل مغامرة في الفيوم: قرية تونس، وادي الريان، الشلالات، جبل المدورة، والماجيك ليك. الخميس 21 يناير 2027 — 470 جنيه للفرد. الحجز على 01011963579 والدفع فودافون كاش. تنظيم NVU Trips، شركة رحلات خاصة وغير تابعة للجامعة.">
+<meta name="description" content="يوم كامل مغامرة في الفيوم: قرية تونس، وادي الريان، الشلالات، جبل المدورة، والماجيك ليك. تاريخين: 18 يناير 2027 لسنة أولى و22 يناير 2027 لتانية وتالتة ورابعة — 470 جنيه للفرد. الحجز على 01011963579 والدفع فودافون كاش. تنظيم NVU Trips، شركة رحلات خاصة وغير تابعة للجامعة.">
 <meta name="theme-color" content="#061528">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NVU Trips">
 <meta property="og:title" content="NVU MID YEAR FUN DAY 2027 — Fayoum Adventure">
-<meta property="og:description" content="يوم كامل في الفيوم: وادي الريان، الشلالات، جبل المدورة، والماجيك ليك. الخميس 21 يناير 2027 — 470 جنيه للفرد. الحجز 01011963579 (فودافون كاش). تنظيم NVU Trips، شركة رحلات خاصة غير تابعة للجامعة.">
+<meta property="og:description" content="يوم كامل في الفيوم: وادي الريان، الشلالات، جبل المدورة، والماجيك ليك. تاريخين: 18 يناير (سنة أولى) و22 يناير (تانية وتالتة ورابعة) — 470 جنيه للفرد. الحجز 01011963579 (فودافون كاش). تنظيم NVU Trips، شركة رحلات خاصة غير تابعة للجامعة.">
 <meta property="og:image" content="https://radiography-files.github.io/nvu-fun-day-2027/poster.jpg">
+<link rel="preload" as="image" href="poster-bg.jpg">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,6 +39,19 @@
     content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.04;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode:overlay;
+  }
+  /* ---------- fixed poster backdrop (persists while scrolling) ---------- */
+  .page-bg{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:#04101F url("poster-bg.jpg") center/cover no-repeat;
+    transform:translateZ(0);
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  }
+  .page-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(115% 62% at 50% 8%,rgba(4,16,31,.14),rgba(4,16,31,.52) 58%,rgba(4,16,31,.74) 100%),
+      linear-gradient(180deg,rgba(4,16,31,.26),rgba(4,16,31,.44));
   }
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
@@ -132,7 +146,7 @@
     background:
       radial-gradient(900px 520px at 82% -14%,rgba(255,198,30,.22),transparent 62%),
       radial-gradient(760px 520px at 8% 4%,rgba(46,124,196,.30),transparent 66%),
-      linear-gradient(180deg,#061528 0%,#0A2140 58%,#071A32 100%);
+      linear-gradient(180deg,rgba(6,21,40,.42) 0%,rgba(10,33,64,.28) 58%,rgba(7,26,50,.50) 100%);
   }
   .hero-grid{display:grid;gap:26px;grid-template-areas:"title" "poster" "meta"}
   .hero-title{grid-area:title}
@@ -196,6 +210,36 @@
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
   .hero-cta .btn{flex:1 1 180px}
 
+  /* ---------- date cards ---------- */
+  .dates{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 14px}
+  @media(min-width:430px){.dates{grid-template-columns:1fr 1fr}}
+  .date-card{
+    display:grid;grid-template-columns:auto 1fr;grid-template-areas:"day label" "day date" "go go";
+    align-items:center;gap:2px 12px;padding:13px 14px 12px;border-radius:18px;text-decoration:none;
+    background:linear-gradient(155deg,rgba(255,198,30,.20),rgba(255,255,255,.05));
+    border:1px solid rgba(255,198,30,.45);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 34px -28px rgba(0,0,0,.9);
+    transition:transform .2s ease,border-color .2s ease,background .2s ease;
+  }
+  .date-card:hover,.date-card:focus-visible{transform:translateY(-2px);border-color:rgba(255,198,30,.9);background:linear-gradient(155deg,rgba(255,198,30,.3),rgba(255,255,255,.07))}
+  .date-card .d-day{
+    grid-area:day;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:56px;height:56px;border-radius:15px;
+    background:linear-gradient(180deg,var(--yellow-2),var(--yellow-3));color:#08152A;
+    font-size:10.5px;font-weight:900;line-height:1.05;
+    box-shadow:0 10px 20px -12px rgba(255,198,30,.95),inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .date-card .d-day b{font-family:"Anton",sans-serif;font-size:23px;line-height:1;direction:ltr}
+  .date-card .d-label{grid-area:label;font-size:13px;font-weight:900;color:var(--yellow-2)}
+  .date-card .d-date{grid-area:date;font-size:12.5px;font-weight:700;color:#EAF1F9;line-height:1.5}
+  .date-card .d-go{
+    grid-area:go;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:8px 10px;border-radius:999px;background:rgba(37,211,102,.16);
+    border:1px solid rgba(37,211,102,.5);color:#9FF5C0;font-size:12px;font-weight:900;
+  }
+  .date-card .d-go svg{width:14px;height:14px;flex:0 0 auto}
+
   /* ---------- marquee tape ---------- */
   .tape{background:linear-gradient(180deg,var(--yellow-2),var(--yellow-3));border-block:2px solid #061528;overflow:hidden;direction:ltr}
   .tape-track{display:flex;align-items:center;gap:26px;width:max-content;padding:11px 0;animation:slide 30s linear infinite}
@@ -204,7 +248,7 @@
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ---------- notice ---------- */
-  .notice-wrap{padding:34px 0 4px;background:linear-gradient(180deg,#FBF4E4,#F7EEDB)}
+  .notice-wrap{padding:34px 0 4px;background:linear-gradient(180deg,rgba(251,244,228,.91),rgba(247,238,219,.87))}
   .notice{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-inline-start:5px solid var(--wood);text-align:right}
   .notice-body{flex:1;min-width:0}
   .notice-icon{
@@ -224,7 +268,7 @@
   .sec .lede{margin:10px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
 
   /* ---------- places ---------- */
-  .places{background:linear-gradient(180deg,#F7EEDB,#FBF4E4);padding-bottom:44px}
+  .places{background:linear-gradient(180deg,rgba(247,238,219,.87),rgba(251,244,228,.91));padding-bottom:44px}
   .place-strip{
     display:flex;gap:12px;margin:0;padding:4px 0 14px;list-style:none;
     overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
@@ -248,7 +292,7 @@
   .programme{
     background:
       radial-gradient(700px 460px at 88% 0%,rgba(255,198,30,.14),transparent 62%),
-      linear-gradient(180deg,#071A32,#061528 70%,#050F1E);
+      linear-gradient(180deg,rgba(7,26,50,.46),rgba(6,21,40,.56) 70%,rgba(5,15,30,.66));
     padding:56px 0 64px;
   }
   .programme h2{color:#fff}
@@ -281,7 +325,7 @@
   .tl-list b{color:#fff;font-weight:900}
 
   /* ---------- price ---------- */
-  .price-sec{background:linear-gradient(180deg,#FBF4E4,#F4EAD6);padding:56px 0}
+  .price-sec{background:linear-gradient(180deg,rgba(251,244,228,.91),rgba(244,234,214,.87));padding:56px 0}
   .price-card{overflow:hidden}
   .price-top{
     display:flex;align-items:center;gap:18px;padding:24px 22px;position:relative;overflow:hidden;
@@ -325,7 +369,7 @@
   .booking{
     background:
       radial-gradient(760px 460px at 50% -10%,rgba(255,198,30,.18),transparent 64%),
-      linear-gradient(180deg,#061528,#04101F);
+      linear-gradient(180deg,rgba(6,21,40,.54),rgba(4,16,31,.70));
     padding:60px 0 56px;text-align:center;
   }
   .booking h2{margin:0 0 10px;font-size:clamp(28px,7vw,44px);font-weight:900;color:#fff}
@@ -353,9 +397,20 @@
   .pay-note .num{direction:ltr;display:inline-block;font-weight:900;letter-spacing:.02em}
   .contact-hint{margin:14px 0 0;font-size:13px;line-height:1.7;color:rgba(251,244,228,.6)}
   .booking .btn{margin-top:22px;width:100%;max-width:340px}
+  .book-dates{max-width:480px;margin:0 auto 20px}
+  .book-actions{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto}
+  .book-actions .btn{margin-top:0}
+  .btn-wa{
+    background:linear-gradient(180deg,#3EE07C,#1BAE53);color:#042314;
+    box-shadow:0 16px 34px -14px rgba(37,211,102,.8),inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-wa:hover{box-shadow:0 22px 42px -14px rgba(37,211,102,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn-wa svg{width:20px;height:20px}
+  .pay-note-lg{font-size:13.5px}
+  .contact-card .pay-note a.num{color:#FFD2D2;text-decoration:underline}
 
   /* ---------- footer ---------- */
-  footer{background:#030C17;padding:30px 0 34px;border-top:1px solid rgba(255,255,255,.07)}
+  footer{background:rgba(3,12,23,.80);padding:30px 0 34px;border-top:1px solid rgba(255,255,255,.07)}
   .foot-row{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
   .foot-brand{font-family:"Anton",sans-serif;font-size:15px;letter-spacing:.18em;color:var(--yellow)}
   .foot-tag{font-family:"Anton",sans-serif;font-size:11px;letter-spacing:.16em;color:rgba(251,244,228,.45)}
@@ -401,6 +456,7 @@
 </style>
 </head>
 <body>
+<div class="page-bg" aria-hidden="true"></div>
 
 <header class="topbar">
   <a class="brand" href="#top" aria-label="NVU Trips">
@@ -418,7 +474,7 @@
     <span class="blob b2" aria-hidden="true"></span>
     <div class="wrap hero-grid">
       <div class="hero-title">
-        <p class="eyebrow"><span class="dot"></span> Fayoum Adventure · 21 Jan 2027</p>
+        <p class="eyebrow"><span class="dot"></span> Fayoum Adventure · 18 &amp; 22 Jan 2027</p>
         <h1>
           <span class="h1-en">NVU Mid Year</span>
           <span class="h1-en h1-accent">Fun Day 2027</span>
@@ -435,11 +491,21 @@
       </div>
 
       <div class="hero-meta">
+        <div class="dates" role="group" aria-label="تاريخين للرحلة">
+          <a class="date-card" href="https://wa.me/201011963579?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20NVU%20Trips%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20Fun%20Day%20%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85%20%E2%80%94%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%A1%D9%A8%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%20%D9%A2%D9%A0%D9%A2%D9%A7%20%28%D8%B3%D9%86%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%29.%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%A4%D9%A7%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D9%81%D8%B1%D8%AF.%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%D8%9F" target="_blank" rel="noopener" aria-label="احجز رحلة 18 يناير على واتساب">
+            <span class="d-day"><b>18</b>يناير</span>
+            <span class="d-label">سنة أولى</span>
+            <span class="d-date">الاتنين ١٨ يناير ٢٠٢٧</span>
+            <span class="d-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.1 8.1 0 0 1-4.2-1.2l-.4-.2-2.6.7.7-2.5-.2-.4A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5 0-.7.3-.2.3-.7.8-.7 1.8s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.3-.2-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.6-1.4c-.1-.3-.3-.3-.4-.3z"/></svg> احجز على واتساب</span>
+          </a>
+          <a class="date-card" href="https://wa.me/201011963579?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20NVU%20Trips%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20Fun%20Day%20%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85%20%E2%80%94%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%A2%D9%A2%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%20%D9%A2%D9%A0%D9%A2%D9%A7%20%28%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%AA%D8%A7%D9%84%D8%AA%D8%A9%20%D9%88%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9%29.%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%A4%D9%A7%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D9%81%D8%B1%D8%AF.%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%D8%9F" target="_blank" rel="noopener" aria-label="احجز رحلة 22 يناير على واتساب">
+            <span class="d-day"><b>22</b>يناير</span>
+            <span class="d-label">تانية وتالتة ورابعة</span>
+            <span class="d-date">الجمعة ٢٢ يناير ٢٠٢٧</span>
+            <span class="d-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.1 8.1 0 0 1-4.2-1.2l-.4-.2-2.6.7.7-2.5-.2-.4A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5 0-.7.3-.2.3-.7.8-.7 1.8s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.3-.2-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.6-1.4c-.1-.3-.3-.3-.4-.3z"/></svg> احجز على واتساب</span>
+          </a>
+        </div>
         <ul class="facts">
-          <li>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-            <span>الخميس <b>21 يناير 2027</b></span>
-          </li>
           <li>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
             <span><b>الفيوم</b> · قرية تونس</span>
@@ -461,12 +527,12 @@
   <div class="tape" aria-hidden="true">
     <div class="tape-track">
       <span>Fayoum Adventure</span><span class="star">✦</span>
-      <span>21 · 01 · 2027</span><span class="star">✦</span>
+      <span>18 · 01 · 2027</span><span class="star">✦</span>
       <span>Magic Lake</span><span class="star">✦</span>
       <span>470 EGP</span><span class="star">✦</span>
       <span>NVU Trips</span><span class="star">✦</span>
       <span>Fayoum Adventure</span><span class="star">✦</span>
-      <span>21 · 01 · 2027</span><span class="star">✦</span>
+      <span>22 · 01 · 2027</span><span class="star">✦</span>
       <span>Magic Lake</span><span class="star">✦</span>
       <span>470 EGP</span><span class="star">✦</span>
       <span>NVU Trips</span><span class="star">✦</span>
@@ -663,16 +729,32 @@
     <span class="blob b1" aria-hidden="true"></span>
     <div class="wrap">
       <h2 class="reveal">جاهز للفيوم؟</h2>
-      <p class="sub reveal" style="--d:60ms">الخميس 21 يناير 2027 — يوم كامل بـ470 جنيه للفرد. الحجز والدفع على الرقم ده:</p>
+      <p class="sub reveal" style="--d:60ms">الرحلة في <b>تاريخين</b> — اختار يومك: <b>١٨ يناير</b> لسنة أولى، و<b>٢٢ يناير</b> لتانية وتالتة ورابعة. اليوم كامل بـ٤٧٠ جنيه للفرد.</p>
 
-      <div class="contact-card glass reveal" style="--d:120ms">
-        <span class="contact-label">للحجز والتواصل</span>
-        <a class="contact-slot" id="contact-number" href="tel:+201011963579" aria-label="اتصل على 01011963579">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
-          <span>01011963579</span>
+      <div class="dates book-dates reveal" style="--d:90ms" role="group" aria-label="تاريخين للرحلة">
+        <a class="date-card" href="https://wa.me/201011963579?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20NVU%20Trips%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20Fun%20Day%20%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85%20%E2%80%94%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%A1%D9%A8%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%20%D9%A2%D9%A0%D9%A2%D9%A7%20%28%D8%B3%D9%86%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%29.%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%A4%D9%A7%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D9%81%D8%B1%D8%AF.%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%D8%9F" target="_blank" rel="noopener" aria-label="احجز رحلة 18 يناير على واتساب">
+          <span class="d-day"><b>18</b>يناير</span>
+          <span class="d-label">سنة أولى</span>
+          <span class="d-date">الاتنين ١٨ يناير ٢٠٢٧</span>
+          <span class="d-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.1 8.1 0 0 1-4.2-1.2l-.4-.2-2.6.7.7-2.5-.2-.4A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5 0-.7.3-.2.3-.7.8-.7 1.8s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.3-.2-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.6-1.4c-.1-.3-.3-.3-.4-.3z"/></svg> احجز يوم ١٨</span>
         </a>
-        <p class="pay-note"><span class="dotred" aria-hidden="true"></span> الدفع <b>فودافون كاش</b> على نفس الرقم <span class="num">01011963579</span></p>
-        <p class="contact-hint">كلّمنا أو ابعت رسالة على الرقم، وفريق NVU Trips هيرد عليك ويأكدلك كل تفاصيل الحجز.</p>
+        <a class="date-card" href="https://wa.me/201011963579?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20NVU%20Trips%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20Fun%20Day%20%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85%20%E2%80%94%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%A2%D9%A2%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%20%D9%A2%D9%A0%D9%A2%D9%A7%20%28%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%AA%D8%A7%D9%84%D8%AA%D8%A9%20%D9%88%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9%29.%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%A4%D9%A7%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D9%81%D8%B1%D8%AF.%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%D8%9F" target="_blank" rel="noopener" aria-label="احجز رحلة 22 يناير على واتساب">
+          <span class="d-day"><b>22</b>يناير</span>
+          <span class="d-label">تانية وتالتة ورابعة</span>
+          <span class="d-date">الجمعة ٢٢ يناير ٢٠٢٧</span>
+          <span class="d-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.1 8.1 0 0 1-4.2-1.2l-.4-.2-2.6.7.7-2.5-.2-.4A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5 0-.7.3-.2.3-.7.8-.7 1.8s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.3-.2-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.6-1.4c-.1-.3-.3-.3-.4-.3z"/></svg> احجز يوم ٢٢</span>
+        </a>
+      </div>
+
+      <div class="book-actions reveal" style="--d:140ms">
+        <a class="btn btn-wa" href="https://wa.me/201011963579?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20NVU%20Trips%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%86%20%D9%81%D9%8A%20Fun%20Day%20%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85%20%28%D9%A4%D9%A7%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D9%81%D8%B1%D8%AF%29.%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%88%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%9F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.1 8.1 0 0 1-4.2-1.2l-.4-.2-2.6.7.7-2.5-.2-.4A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5 0-.7.3-.2.3-.7.8-.7 1.8s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.3-.2-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.6-1.4c-.1-.3-.3-.3-.4-.3z"/></svg> احجز على واتساب</a>
+        <a class="btn btn-ghost" href="tel:+201011963579">اتصل <span dir="ltr">01011963579</span></a>
+      </div>
+
+      <div class="contact-card glass reveal" style="--d:200ms">
+        <span class="contact-label">الدفع</span>
+        <p class="pay-note pay-note-lg"><span class="dotred" aria-hidden="true"></span> فودافون كاش على الرقم <a class="num" href="tel:+201011963579">01011963579</a> — والحجز على نفس الرقم.</p>
+        <p class="contact-hint">واتساب أسرع: ابعت الرسالة الجاهزة، وفريق NVU Trips هيأكدلك يومك ومكانك.</p>
       </div>
 
       <!-- =====================================================================
@@ -681,8 +763,6 @@
            change the label, and delete the hidden attribute.
            ===================================================================== -->
       <a id="booking-link" href="#" hidden class="btn">املا فورم الحجز</a>
-
-      <a class="btn reveal" href="tel:+201011963579" style="--d:180ms">اتصل واحجز مكانك</a>
     </div>
   </section>
 
@@ -694,7 +774,7 @@
       <div class="foot-brand en">NVU Trips</div>
       <div class="foot-tag en" dir="ltr">Your Journey, Our Passion!</div>
     </div>
-    <div class="foot-meta">21 يناير 2027 · الفيوم · 470 جنيه للفرد</div>
+    <div class="foot-meta">١٨ و٢٢ يناير ٢٠٢٧ · الفيوم · ٤٧٠ جنيه للفرد</div>
     <div class="foot-credit">
       <span class="credit-ar">تصميم: عمر خالد</span>
       <span class="credit-en" dir="ltr">Designed by Omar Khaled</span>
